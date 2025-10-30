@@ -10,7 +10,7 @@ use Suhailpallimalil\UseCase\Contracts\RequestHandler;
 final class SimpleRequestHandler implements RequestHandler
 {
     /**
-     * @param SimpleRequest $request
+     * @param  SimpleRequest  $request
      */
     public function handle(Request $request): string
     {

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Suhailpallimalil\UseCase\Testing;
 
 use Closure;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Traits\ReflectsClosures;
 use PHPUnit\Framework\Assert;
 use Suhailpallimalil\UseCase\BusinessRules\Contracts\BusinessRule;

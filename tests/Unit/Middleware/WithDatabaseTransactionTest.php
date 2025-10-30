@@ -8,7 +8,7 @@ use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequest;
 use Suhailpallimalil\UseCase\Tests\Fixtures\TransactionalRequest;
 
 it('wraps transactional requests in database transaction', function () {
-    $middleware = new WithDatabaseTransaction();
+    $middleware = new WithDatabaseTransaction;
     $request = new TransactionalRequest('test');
     $executed = false;
 
@@ -16,6 +16,7 @@ it('wraps transactional requests in database transaction', function () {
         ->once()
         ->andReturnUsing(function ($callback) use (&$executed) {
             $executed = true;
+
             return $callback();
         });
 
@@ -26,7 +27,7 @@ it('wraps transactional requests in database transaction', function () {
 });
 
 it('does not wrap non-transactional requests', function () {
-    $middleware = new WithDatabaseTransaction();
+    $middleware = new WithDatabaseTransaction;
     $request = new SimpleRequest('test');
 
     DB::shouldReceive('transaction')->never();
@@ -37,7 +38,7 @@ it('does not wrap non-transactional requests', function () {
 });
 
 it('respects transaction attempts configuration', function () {
-    $middleware = new WithDatabaseTransaction();
+    $middleware = new WithDatabaseTransaction;
     $request = new TransactionalRequest('test');
 
     DB::shouldReceive('transaction')

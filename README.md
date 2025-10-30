@@ -27,6 +27,36 @@ php artisan vendor:publish --tag=usecase-config
 
 ## Quick Start
 
+### Generating Use Cases
+
+The easiest way to create a new use case is using the artisan command:
+
+```bash
+# Basic usage
+php artisan make:usecase CreateUser --module=Users --entity=User
+
+# With database transaction support
+php artisan make:usecase CreateOrder --module=Orders --entity=Order --transaction
+
+# With caching support
+php artisan make:usecase GetUserStats --module=Users --entity=User --cache
+
+# With atomic lock support
+php artisan make:usecase ProcessPayment --module=Payments --entity=Payment --lock
+
+# Combine multiple features
+php artisan make:usecase ComplexOperation --module=Operations --entity=Operation --transaction --cache --lock
+
+# Force overwrite existing files
+php artisan make:usecase CreateUser --module=Users --entity=User --force
+```
+
+This will generate both the Request and Handler classes in `app/UseCases/{Module}/{Entity}/{UseCaseName}/`.
+
+### Manual Creation
+
+You can also create use cases manually:
+
 ### 1. Create a Use Case Request
 
 ```php

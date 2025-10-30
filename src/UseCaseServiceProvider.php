@@ -8,6 +8,7 @@ use Illuminate\Support\ServiceProvider;
 use Suhailpallimalil\UseCase\BusinessRules\Contracts\GuardsRules;
 use Suhailpallimalil\UseCase\BusinessRules\Exceptions\BusinessRuleException;
 use Suhailpallimalil\UseCase\BusinessRules\GuardRules;
+use Suhailpallimalil\UseCase\Console\MakeUseCaseCommand;
 use Suhailpallimalil\UseCase\Contracts\Mediator as MediatorContract;
 use Suhailpallimalil\UseCase\Mediator\Mediator;
 
@@ -38,6 +39,10 @@ class UseCaseServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../config/usecase.php' => config_path('usecase.php'),
             ], 'usecase-config');
+
+            $this->commands([
+                MakeUseCaseCommand::class,
+            ]);
         }
     }
 

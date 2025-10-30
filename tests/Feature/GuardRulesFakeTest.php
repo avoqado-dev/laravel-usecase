@@ -7,7 +7,7 @@ use Suhailpallimalil\UseCase\Testing\GuardRulesFake;
 use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleBusinessRule;
 
 it('records guarded rules', function () {
-    $fake = new GuardRulesFake();
+    $fake = new GuardRulesFake;
 
     $fake->guard(new SimpleBusinessRule('test', true));
 
@@ -17,13 +17,13 @@ it('records guarded rules', function () {
 });
 
 it('asserts rule was not guarded', function () {
-    $fake = new GuardRulesFake();
+    $fake = new GuardRulesFake;
 
     $fake->assertNotGuarded(SimpleBusinessRule::class);
 });
 
 it('throws exception for broken rules', function () {
-    $fake = new GuardRulesFake();
+    $fake = new GuardRulesFake;
     $brokenRule = new SimpleBusinessRule('test', false);
     $fake->withBrokenRule($brokenRule);
 
@@ -32,7 +32,7 @@ it('throws exception for broken rules', function () {
 });
 
 it('asserts rule was guarded specific number of times', function () {
-    $fake = new GuardRulesFake();
+    $fake = new GuardRulesFake;
 
     $fake->guard(
         new SimpleBusinessRule('test1', true),
@@ -43,7 +43,7 @@ it('asserts rule was guarded specific number of times', function () {
 });
 
 it('allows asserting with string class name', function () {
-    $fake = new GuardRulesFake();
+    $fake = new GuardRulesFake;
 
     $fake->guard(new SimpleBusinessRule('test', true));
 

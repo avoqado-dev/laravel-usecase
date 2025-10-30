@@ -11,7 +11,7 @@ beforeEach(function () {
 });
 
 it('logs request received', function () {
-    $middleware = new LoggerMiddleware();
+    $middleware = new LoggerMiddleware;
     $request = new SimpleRequest('test');
 
     Log::shouldReceive('withContext')->once()->andReturnSelf();
@@ -26,7 +26,7 @@ it('logs request received', function () {
 });
 
 it('logs request failure', function () {
-    $middleware = new LoggerMiddleware();
+    $middleware = new LoggerMiddleware;
     $request = new SimpleRequest('test');
 
     Log::shouldReceive('withContext')->once()->andReturnSelf();
@@ -47,7 +47,7 @@ it('logs request failure', function () {
 it('skips logging when disabled', function () {
     config(['usecase.logging.enabled' => false]);
 
-    $middleware = new LoggerMiddleware();
+    $middleware = new LoggerMiddleware;
     $request = new SimpleRequest('test');
 
     Log::shouldReceive('withContext')->never();

@@ -7,7 +7,7 @@ use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequest;
 use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequestHandler;
 
 beforeEach(function () {
-    $this->app->bind(SimpleRequestHandler::class, fn () => new SimpleRequestHandler());
+    $this->app->bind(SimpleRequestHandler::class, fn () => new SimpleRequestHandler);
 });
 
 it('dispatches a request to its handler', function () {
