@@ -1,5 +1,5 @@
 {
-    "name": "suhailpallimalil/laravel-usecase",
+    "name": "avoqado-dev/laravel-usecase",
     "description": "A lightweight, type-safe Use Case pattern implementation for Laravel with business rule validation",
     "keywords": [
         "laravel",
@@ -33,12 +33,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Suhailpallimalil\\UseCase\\": "src/"
+            "AvoqadoDev\\UseCase\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Suhailpallimalil\\UseCase\\Tests\\": "tests/"
+            "AvoqadoDev\\UseCase\\Tests\\": "tests/"
         }
     },
     "scripts": {
@@ -56,10 +56,10 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Suhailpallimalil\\UseCase\\UseCaseServiceProvider"
+                "AvoqadoDev\\UseCase\\UseCaseServiceProvider"
             ],
             "aliases": {
-                "Mediator": "Suhailpallimalil\\UseCase\\Facades\\Mediator"
+                "Mediator": "AvoqadoDev\\UseCase\\Facades\\Mediator"
             }
         }
     },

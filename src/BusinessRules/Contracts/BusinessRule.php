@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\BusinessRules\Contracts;
+namespace AvoqadoDev\UseCase\BusinessRules\Contracts;
 
 interface BusinessRule
 {

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Suhailpallimalil\UseCase\Facades\Mediator;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequest;
+use AvoqadoDev\UseCase\Facades\Mediator;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequest;
 
 it('fakes request dispatch', function () {
     Mediator::fake(SimpleRequest::class, 'faked-result');

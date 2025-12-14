@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Console;
+namespace AvoqadoDev\UseCase\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
@@ -96,23 +96,23 @@ class MakeUseCaseCommand extends Command
 
         $namespace = "App\\UseCases\\{$module}\\{$entity}\\{$name}";
         $interfaces = ['Request'];
-        $interfaceUses = ['use Suhailpallimalil\\UseCase\\Contracts\\Request;'];
+        $interfaceUses = ['use AvoqadoDev\\UseCase\\Contracts\\Request;'];
 
         // Add optional interfaces
         if ($this->option('transaction')) {
             $interfaces[] = 'UsesDatabaseTransaction';
-            $interfaceUses[] = 'use Suhailpallimalil\\UseCase\\Contracts\\UsesDatabaseTransaction;';
+            $interfaceUses[] = 'use AvoqadoDev\\UseCase\\Contracts\\UsesDatabaseTransaction;';
         }
 
         if ($this->option('cache')) {
             $interfaces[] = 'Cacheable';
-            $interfaceUses[] = 'use Suhailpallimalil\\UseCase\\Contracts\\Cacheable;';
+            $interfaceUses[] = 'use AvoqadoDev\\UseCase\\Contracts\\Cacheable;';
             $interfaceUses[] = 'use DateInterval;';
         }
 
         if ($this->option('lock')) {
             $interfaces[] = 'UsesAtomicLock';
-            $interfaceUses[] = 'use Suhailpallimalil\\UseCase\\Contracts\\UsesAtomicLock;';
+            $interfaceUses[] = 'use AvoqadoDev\\UseCase\\Contracts\\UsesAtomicLock;';
         }
 
         $replacements = [
@@ -231,9 +231,9 @@ declare(strict_types=1);
 
 namespace {{ namespace }};
 
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\GuardsRules;
-use Suhailpallimalil\UseCase\Contracts\Request;
-use Suhailpallimalil\UseCase\Contracts\RequestHandler;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\GuardsRules;
+use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Contracts\RequestHandler;
 
 final readonly class {{ class }} implements RequestHandler
 {

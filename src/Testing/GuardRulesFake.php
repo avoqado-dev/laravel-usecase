@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Testing;
+namespace AvoqadoDev\UseCase\Testing;
 
+use AvoqadoDev\UseCase\BusinessRules\Contracts\BusinessRule;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\GuardsRules;
+use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleException;
 use Closure;
 use Illuminate\Support\Traits\ReflectsClosures;
 use PHPUnit\Framework\Assert;
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\BusinessRule;
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\GuardsRules;
-use Suhailpallimalil\UseCase\BusinessRules\Exceptions\BusinessRuleException;
 
 final class GuardRulesFake implements GuardsRules
 {

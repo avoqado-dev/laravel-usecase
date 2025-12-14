@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\BusinessRules\Exceptions;
+namespace AvoqadoDev\UseCase\BusinessRules\Exceptions;
 
+use AvoqadoDev\UseCase\BusinessRules\Contracts\BusinessRule;
 use Closure;
 use DomainException;
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\BusinessRule;
 
 final class BusinessRuleException extends DomainException
 {

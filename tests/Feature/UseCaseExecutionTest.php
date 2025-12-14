@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Suhailpallimalil\UseCase\Facades\Mediator;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequest;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequestHandler;
+use AvoqadoDev\UseCase\Facades\Mediator;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequest;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequestHandler;
 
 beforeEach(function () {
     $this->app->bind(SimpleRequestHandler::class, fn () => new SimpleRequestHandler);
@@ -17,9 +17,9 @@ it('executes use case end-to-end', function () {
 });
 
 it('resolves handlers from container', function () {
-    $mockHandler = new class implements \Suhailpallimalil\UseCase\Contracts\RequestHandler
+    $mockHandler = new class implements \AvoqadoDev\UseCase\Contracts\RequestHandler
     {
-        public function handle(\Suhailpallimalil\UseCase\Contracts\Request $request): string
+        public function handle(\AvoqadoDev\UseCase\Contracts\Request $request): string
         {
             return 'custom-handler';
         }

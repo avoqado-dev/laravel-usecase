@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Suhailpallimalil\UseCase\Facades\Mediator;
-use Suhailpallimalil\UseCase\Middleware\LoggerMiddleware;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequest;
-use Suhailpallimalil\UseCase\Tests\Fixtures\TransactionalRequest;
+use AvoqadoDev\UseCase\Facades\Mediator;
+use AvoqadoDev\UseCase\Middleware\LoggerMiddleware;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequest;
+use AvoqadoDev\UseCase\Tests\Fixtures\TransactionalRequest;
 
 it('can fake multiple request types at once', function () {
     Mediator::fake([
@@ -65,8 +65,8 @@ it('handles null response from fake', function () {
 
 it('dispatches through real mediator when not faked', function () {
     $this->app->bind(
-        \Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequestHandler::class,
-        fn () => new \Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequestHandler
+        \AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequestHandler::class,
+        fn () => new \AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequestHandler
     );
 
     Mediator::fake(TransactionalRequest::class);

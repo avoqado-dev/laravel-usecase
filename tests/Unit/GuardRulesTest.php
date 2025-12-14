@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\GuardsRules;
-use Suhailpallimalil\UseCase\BusinessRules\Exceptions\BusinessRuleException;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleBusinessRule;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\GuardsRules;
+use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleException;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleBusinessRule;
 
 it('passes when business rule is valid', function () {
     $guards = app(GuardsRules::class);

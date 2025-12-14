@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Tests\Fixtures;
+namespace AvoqadoDev\UseCase\Tests\Fixtures;
 
-use Suhailpallimalil\UseCase\Contracts\Request;
-use Suhailpallimalil\UseCase\Contracts\RequestHandler;
+use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Contracts\RequestHandler;
 
 final class TransactionalRequestHandler implements RequestHandler
 {

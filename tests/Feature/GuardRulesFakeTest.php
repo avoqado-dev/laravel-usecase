@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Suhailpallimalil\UseCase\BusinessRules\Exceptions\BusinessRuleException;
-use Suhailpallimalil\UseCase\Testing\GuardRulesFake;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleBusinessRule;
+use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleException;
+use AvoqadoDev\UseCase\Testing\GuardRulesFake;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleBusinessRule;
 
 it('records guarded rules', function () {
     $fake = new GuardRulesFake;

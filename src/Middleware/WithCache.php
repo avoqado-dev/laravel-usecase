@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Middleware;
+namespace AvoqadoDev\UseCase\Middleware;
 
+use AvoqadoDev\UseCase\Contracts\Cacheable;
+use AvoqadoDev\UseCase\Contracts\Middleware;
+use AvoqadoDev\UseCase\Contracts\Request;
 use Closure;
 use Illuminate\Support\Facades\Cache;
-use Suhailpallimalil\UseCase\Contracts\Cacheable;
-use Suhailpallimalil\UseCase\Contracts\Middleware;
-use Suhailpallimalil\UseCase\Contracts\Request;
 
 final class WithCache implements Middleware
 {

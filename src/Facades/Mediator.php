@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Facades;
+namespace AvoqadoDev\UseCase\Facades;
 
+use AvoqadoDev\UseCase\Contracts\Mediator as MediatorContract;
+use AvoqadoDev\UseCase\Contracts\Middleware;
+use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Testing\MediatorFake;
 use Illuminate\Support\Facades\Facade;
-use Suhailpallimalil\UseCase\Contracts\Mediator as MediatorContract;
-use Suhailpallimalil\UseCase\Contracts\Middleware;
-use Suhailpallimalil\UseCase\Contracts\Request;
-use Suhailpallimalil\UseCase\Testing\MediatorFake;
 
 /**
  * @method static mixed dispatch(Request $request, Middleware ...$middlewareStack)
  * @method static MediatorFake fake(string|array $requestsToFake, mixed $response = null)
  *
- * @see \Suhailpallimalil\UseCase\Contracts\Mediator
+ * @see \AvoqadoDev\UseCase\Contracts\Mediator
  */
 class Mediator extends Facade
 {

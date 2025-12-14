@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Middleware;
+namespace AvoqadoDev\UseCase\Middleware;
 
+use AvoqadoDev\UseCase\Contracts\Middleware;
+use AvoqadoDev\UseCase\Contracts\Request;
 use Closure;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use JsonSerializable;
-use Suhailpallimalil\UseCase\Contracts\Middleware;
-use Suhailpallimalil\UseCase\Contracts\Request;
 use Throwable;
 
 final class LoggerMiddleware implements Middleware

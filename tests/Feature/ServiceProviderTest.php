@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\GuardsRules;
-use Suhailpallimalil\UseCase\Contracts\Mediator;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\GuardsRules;
+use AvoqadoDev\UseCase\Contracts\Mediator;
 
 it('registers mediator in container', function () {
     $mediator = app(Mediator::class);

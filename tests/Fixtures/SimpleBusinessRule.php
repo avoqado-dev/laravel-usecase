@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Tests\Fixtures;
+namespace AvoqadoDev\UseCase\Tests\Fixtures;
 
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\BusinessRule;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\BusinessRule;
 
 final readonly class SimpleBusinessRule implements BusinessRule
 {

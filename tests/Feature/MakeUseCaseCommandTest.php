@@ -61,7 +61,7 @@ it('generates handler with correct namespace', function () {
 
     expect($content)->toContain('namespace App\UseCases\Users\User\UpdateUser;')
         ->and($content)->toContain('class UpdateUserHandler implements RequestHandler')
-        ->and($content)->toContain('use Suhailpallimalil\UseCase\BusinessRules\Contracts\GuardsRules;');
+        ->and($content)->toContain('use AvoqadoDev\UseCase\BusinessRules\Contracts\GuardsRules;');
 });
 
 it('adds transaction support when flag is provided', function () {

@@ -14,7 +14,7 @@ A lightweight, type-safe implementation of the Use Case pattern for Laravel with
 ## Installation
 
 ```bash
-composer require suhailpallimalil/laravel-usecase
+composer require avoqado-dev/laravel-usecase
 ```
 
 The package will auto-register via Laravel's package discovery.
@@ -64,8 +64,8 @@ You can also create use cases manually:
 
 namespace App\UseCases\Users\CreateUser;
 
-use Suhailpallimalil\UseCase\Contracts\Request;
-use Suhailpallimalil\UseCase\Contracts\UsesDatabaseTransaction;
+use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Contracts\UsesDatabaseTransaction;
 
 /**
  * @see CreateUserHandler
@@ -94,9 +94,9 @@ final readonly class CreateUser implements Request, UsesDatabaseTransaction
 namespace App\UseCases\Users\CreateUser;
 
 use App\Models\User;
-use Suhailpallimalil\UseCase\Contracts\Request;
-use Suhailpallimalil\UseCase\Contracts\RequestHandler;
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\GuardsRules;
+use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Contracts\RequestHandler;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\GuardsRules;
 
 final readonly class CreateUserHandler implements RequestHandler
 {
@@ -132,7 +132,7 @@ final readonly class CreateUserHandler implements RequestHandler
 namespace App\Http\Controllers;
 
 use App\UseCases\Users\CreateUser\CreateUser;
-use Suhailpallimalil\UseCase\Facades\Mediator;
+use AvoqadoDev\UseCase\Facades\Mediator;
 
 final class CreateUserController
 {
@@ -161,7 +161,7 @@ Business rules represent domain-specific validation that goes beyond simple inpu
 namespace App\Rules;
 
 use App\Models\User;
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\BusinessRule;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\BusinessRule;
 
 final readonly class EmailMustBeUnique implements BusinessRule
 {
@@ -216,7 +216,7 @@ The package includes several built-in middleware for common cross-cutting concer
 Automatically wraps your use case in a database transaction:
 
 ```php
-use Suhailpallimalil\UseCase\Contracts\UsesDatabaseTransaction;
+use AvoqadoDev\UseCase\Contracts\UsesDatabaseTransaction;
 
 final readonly class CreateUser implements Request, UsesDatabaseTransaction
 {
@@ -232,7 +232,7 @@ final readonly class CreateUser implements Request, UsesDatabaseTransaction
 Cache the result of your use case:
 
 ```php
-use Suhailpallimalil\UseCase\Contracts\Cacheable;
+use AvoqadoDev\UseCase\Contracts\Cacheable;
 use DateInterval;
 
 final readonly class GetUserStats implements Request, Cacheable
@@ -254,7 +254,7 @@ final readonly class GetUserStats implements Request, Cacheable
 Prevent concurrent execution of the same use case:
 
 ```php
-use Suhailpallimalil\UseCase\Contracts\UsesAtomicLock;
+use AvoqadoDev\UseCase\Contracts\UsesAtomicLock;
 
 final readonly class ProcessPayment implements Request, UsesAtomicLock
 {
@@ -275,7 +275,7 @@ final readonly class ProcessPayment implements Request, UsesAtomicLock
 Force read operations to use the write database connection:
 
 ```php
-use Suhailpallimalil\UseCase\Contracts\ReadsFromWriteDatabase;
+use AvoqadoDev\UseCase\Contracts\ReadsFromWriteDatabase;
 
 final readonly class GetRecentOrder implements Request, ReadsFromWriteDatabase
 {
@@ -290,7 +290,7 @@ The package provides comprehensive testing utilities.
 ### Testing Use Cases
 
 ```php
-use Suhailpallimalil\UseCase\Facades\Mediator;
+use AvoqadoDev\UseCase\Facades\Mediator;
 use App\UseCases\Users\CreateUser\CreateUser;
 
 it('dispatches create user use case', function () {
@@ -311,7 +311,7 @@ it('dispatches create user use case', function () {
 ### Testing Business Rules
 
 ```php
-use Suhailpallimalil\UseCase\Testing\GuardRulesFake;
+use AvoqadoDev\UseCase\Testing\GuardRulesFake;
 use App\Rules\EmailMustBeUnique;
 
 it('guards against duplicate emails', function () {
@@ -348,11 +348,11 @@ Customize the global middleware stack in `config/usecase.php`:
 
 ```php
 'middleware' => [
-    \Suhailpallimalil\UseCase\Middleware\ReadFromWriteDatabase::class,
-    \Suhailpallimalil\UseCase\Middleware\LoggerMiddleware::class,
-    \Suhailpallimalil\UseCase\Middleware\WithAtomicLock::class,
-    \Suhailpallimalil\UseCase\Middleware\WithCache::class,
-    \Suhailpallimalil\UseCase\Middleware\WithDatabaseTransaction::class,
+    \AvoqadoDev\UseCase\Middleware\ReadFromWriteDatabase::class,
+    \AvoqadoDev\UseCase\Middleware\LoggerMiddleware::class,
+    \AvoqadoDev\UseCase\Middleware\WithAtomicLock::class,
+    \AvoqadoDev\UseCase\Middleware\WithCache::class,
+    \AvoqadoDev\UseCase\Middleware\WithDatabaseTransaction::class,
 ],
 ```
 

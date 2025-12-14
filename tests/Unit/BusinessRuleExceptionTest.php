@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Suhailpallimalil\UseCase\BusinessRules\Exceptions\BusinessRuleException;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleBusinessRule;
+use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleException;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleBusinessRule;
 
 it('creates exception with broken rule', function () {
     $rule = new SimpleBusinessRule('test', false);

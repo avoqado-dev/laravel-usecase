@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Middleware;
+namespace AvoqadoDev\UseCase\Middleware;
 
+use AvoqadoDev\UseCase\Contracts\Middleware;
+use AvoqadoDev\UseCase\Contracts\ReadsFromWriteDatabase as ReadsFromWriteDatabaseContract;
+use AvoqadoDev\UseCase\Contracts\Request;
 use Closure;
 use Illuminate\Support\Facades\DB;
-use Suhailpallimalil\UseCase\Contracts\Middleware;
-use Suhailpallimalil\UseCase\Contracts\ReadsFromWriteDatabase as ReadsFromWriteDatabaseContract;
-use Suhailpallimalil\UseCase\Contracts\Request;
 
 final class ReadFromWriteDatabase implements Middleware
 {

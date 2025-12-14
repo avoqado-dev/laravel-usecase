@@ -1,10 +1,10 @@
 <?php
 
-use Suhailpallimalil\UseCase\Middleware\LoggerMiddleware;
-use Suhailpallimalil\UseCase\Middleware\ReadFromWriteDatabase;
-use Suhailpallimalil\UseCase\Middleware\WithAtomicLock;
-use Suhailpallimalil\UseCase\Middleware\WithCache;
-use Suhailpallimalil\UseCase\Middleware\WithDatabaseTransaction;
+use AvoqadoDev\UseCase\Middleware\LoggerMiddleware;
+use AvoqadoDev\UseCase\Middleware\ReadFromWriteDatabase;
+use AvoqadoDev\UseCase\Middleware\WithAtomicLock;
+use AvoqadoDev\UseCase\Middleware\WithCache;
+use AvoqadoDev\UseCase\Middleware\WithDatabaseTransaction;
 
 return [
     /*

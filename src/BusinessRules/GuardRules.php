@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\BusinessRules;
+namespace AvoqadoDev\UseCase\BusinessRules;
 
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\BusinessRule;
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\GuardsRules;
-use Suhailpallimalil\UseCase\BusinessRules\Exceptions\BusinessRuleException;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\BusinessRule;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\GuardsRules;
+use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleException;
 
 final class GuardRules implements GuardsRules
 {

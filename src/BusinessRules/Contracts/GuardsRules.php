@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\BusinessRules\Contracts;
+namespace AvoqadoDev\UseCase\BusinessRules\Contracts;
 
-use Suhailpallimalil\UseCase\BusinessRules\Exceptions\BusinessRuleException;
+use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleException;
 
 interface GuardsRules
 {

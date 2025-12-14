@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase;
+namespace AvoqadoDev\UseCase;
 
+use AvoqadoDev\UseCase\BusinessRules\Contracts\GuardsRules;
+use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleException;
+use AvoqadoDev\UseCase\BusinessRules\GuardRules;
+use AvoqadoDev\UseCase\Console\MakeUseCaseCommand;
+use AvoqadoDev\UseCase\Contracts\Mediator as MediatorContract;
+use AvoqadoDev\UseCase\Mediator\Mediator;
 use Illuminate\Support\ServiceProvider;
-use Suhailpallimalil\UseCase\BusinessRules\Contracts\GuardsRules;
-use Suhailpallimalil\UseCase\BusinessRules\Exceptions\BusinessRuleException;
-use Suhailpallimalil\UseCase\BusinessRules\GuardRules;
-use Suhailpallimalil\UseCase\Console\MakeUseCaseCommand;
-use Suhailpallimalil\UseCase\Contracts\Mediator as MediatorContract;
-use Suhailpallimalil\UseCase\Mediator\Mediator;
 
 class UseCaseServiceProvider extends ServiceProvider
 {

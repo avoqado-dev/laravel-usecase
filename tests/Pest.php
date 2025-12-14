@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-use Suhailpallimalil\UseCase\Tests\TestCase;
+use AvoqadoDev\UseCase\Tests\TestCase;
 
 uses(TestCase::class)->in(__DIR__);

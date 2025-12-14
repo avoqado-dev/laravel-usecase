@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Middleware;
+namespace AvoqadoDev\UseCase\Middleware;
 
+use AvoqadoDev\UseCase\Contracts\Middleware;
+use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Contracts\UsesAtomicLock;
 use Closure;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Support\Facades\Cache;
-use Suhailpallimalil\UseCase\Contracts\Middleware;
-use Suhailpallimalil\UseCase\Contracts\Request;
-use Suhailpallimalil\UseCase\Contracts\UsesAtomicLock;
 
 final class WithAtomicLock implements Middleware
 {

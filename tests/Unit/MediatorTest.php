@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Suhailpallimalil\UseCase\Contracts\Mediator;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequest;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequestHandler;
+use AvoqadoDev\UseCase\Contracts\Mediator;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequest;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequestHandler;
 
 beforeEach(function () {
     $this->app->bind(SimpleRequestHandler::class, fn () => new SimpleRequestHandler);

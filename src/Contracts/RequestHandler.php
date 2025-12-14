@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Contracts;
+namespace AvoqadoDev\UseCase\Contracts;
 
 interface RequestHandler
 {

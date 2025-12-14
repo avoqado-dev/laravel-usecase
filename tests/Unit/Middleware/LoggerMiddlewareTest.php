@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
+use AvoqadoDev\UseCase\Middleware\LoggerMiddleware;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequest;
 use Illuminate\Support\Facades\Log;
-use Suhailpallimalil\UseCase\Middleware\LoggerMiddleware;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequest;
 
 beforeEach(function () {
     config(['usecase.logging.enabled' => true]);

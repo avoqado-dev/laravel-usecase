@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Testing;
+namespace AvoqadoDev\UseCase\Testing;
 
+use AvoqadoDev\UseCase\Contracts\Mediator;
+use AvoqadoDev\UseCase\Contracts\Middleware;
+use AvoqadoDev\UseCase\Contracts\Request;
 use Closure;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Traits\ReflectsClosures;
 use PHPUnit\Framework\Assert;
-use Suhailpallimalil\UseCase\Contracts\Mediator;
-use Suhailpallimalil\UseCase\Contracts\Middleware;
-use Suhailpallimalil\UseCase\Contracts\Request;
 
 final class MediatorFake implements Mediator
 {

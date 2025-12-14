@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Tests;
+namespace AvoqadoDev\UseCase\Tests;
 
+use AvoqadoDev\UseCase\UseCaseServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
-use Suhailpallimalil\UseCase\UseCaseServiceProvider;
 
 abstract class TestCase extends Orchestra
 {

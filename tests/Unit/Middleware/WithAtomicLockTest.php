@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
+use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Contracts\UsesAtomicLock;
+use AvoqadoDev\UseCase\Middleware\WithAtomicLock;
 use Illuminate\Cache\Lock;
 use Illuminate\Support\Facades\Cache;
-use Suhailpallimalil\UseCase\Contracts\Request;
-use Suhailpallimalil\UseCase\Contracts\UsesAtomicLock;
-use Suhailpallimalil\UseCase\Middleware\WithAtomicLock;
 
 it('acquires lock for lockable requests', function () {
     $middleware = new WithAtomicLock;

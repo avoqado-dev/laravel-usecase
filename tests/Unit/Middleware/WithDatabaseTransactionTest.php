@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
+use AvoqadoDev\UseCase\Middleware\WithDatabaseTransaction;
+use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequest;
+use AvoqadoDev\UseCase\Tests\Fixtures\TransactionalRequest;
 use Illuminate\Support\Facades\DB;
-use Suhailpallimalil\UseCase\Middleware\WithDatabaseTransaction;
-use Suhailpallimalil\UseCase\Tests\Fixtures\SimpleRequest;
-use Suhailpallimalil\UseCase\Tests\Fixtures\TransactionalRequest;
 
 it('wraps transactional requests in database transaction', function () {
     $middleware = new WithDatabaseTransaction;

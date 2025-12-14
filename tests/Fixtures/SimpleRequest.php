@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Tests\Fixtures;
+namespace AvoqadoDev\UseCase\Tests\Fixtures;
 
-use Suhailpallimalil\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Contracts\Request;
 
 /**
  * @implements Request<string>

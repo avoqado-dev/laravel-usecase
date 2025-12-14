@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
+use AvoqadoDev\UseCase\Contracts\Cacheable;
+use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Middleware\WithCache;
 use Illuminate\Support\Facades\Cache;
-use Suhailpallimalil\UseCase\Contracts\Cacheable;
-use Suhailpallimalil\UseCase\Contracts\Request;
-use Suhailpallimalil\UseCase\Middleware\WithCache;
 
 it('caches cacheable requests', function () {
     $middleware = new WithCache;

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Suhailpallimalil\UseCase\Mediator;
+namespace AvoqadoDev\UseCase\Mediator;
 
+use AvoqadoDev\UseCase\Contracts\Mediator as MediatorContract;
+use AvoqadoDev\UseCase\Contracts\Middleware;
+use AvoqadoDev\UseCase\Contracts\Request;
 use Closure;
 use Psr\Container\ContainerInterface;
-use Suhailpallimalil\UseCase\Contracts\Mediator as MediatorContract;
-use Suhailpallimalil\UseCase\Contracts\Middleware;
-use Suhailpallimalil\UseCase\Contracts\Request;
 
 final class Mediator implements MediatorContract
 {
