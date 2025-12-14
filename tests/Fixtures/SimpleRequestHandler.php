@@ -10,7 +10,8 @@ use AvoqadoDev\UseCase\Contracts\RequestHandler;
 final class SimpleRequestHandler implements RequestHandler
 {
     /**
-     * @param  SimpleRequest  $request
+     * @param SimpleRequest $request
+     * @return string
      */
     public function handle(Request $request): string
     {
