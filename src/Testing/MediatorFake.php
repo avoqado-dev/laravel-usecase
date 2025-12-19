@@ -39,7 +39,8 @@ final class MediatorFake implements Mediator
     }
 
     /**
-     * @param  class-string<Request>|class-string<Request>[]|array<class-string<Request>, mixed>  $request
+     * @param class-string<Request>|class-string<Request>[]|array<class-string<Request>, mixed> $request
+     *
      * @return $this
      */
     public function fake(string|array $request, mixed $response = null): self
@@ -87,7 +88,7 @@ final class MediatorFake implements Mediator
 
         Assert::assertTrue(
             $this->getDispatchedRequests($request, $callback)->count() > 0,
-            "The expected [{$request}] request was not dispatched."
+            "The expected [{$request}] request was not dispatched.",
         );
     }
 
@@ -96,7 +97,7 @@ final class MediatorFake implements Mediator
         Assert::assertEquals(
             $middlewareStack,
             $this->middlewareStack[$request],
-            "The expected [{$request}] request was not piped through the expected middleware stack."
+            "The expected [{$request}] request was not piped through the expected middleware stack.",
         );
     }
 
@@ -107,12 +108,12 @@ final class MediatorFake implements Mediator
         Assert::assertSame(
             expected: $times,
             actual: $count,
-            message: "The expected [{$request}] request was dispatched {$count} times instead of {$times} times."
+            message: "The expected [{$request}] request was dispatched {$count} times instead of {$times} times.",
         );
     }
 
     /**
-     * @param  class-string|callable(Request):bool  $request
+     * @param class-string|callable(Request):bool $request
      */
     public function assertNotDispatched(string|callable $request): void
     {
@@ -122,7 +123,7 @@ final class MediatorFake implements Mediator
 
         Assert::assertTrue(
             $this->getDispatchedRequests($request, $callback ?? null)->count() === 0,
-            "The expected [{$request}] request was dispatched."
+            "The expected [{$request}] request was dispatched.",
         );
     }
 

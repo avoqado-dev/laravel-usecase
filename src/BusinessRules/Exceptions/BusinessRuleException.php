@@ -28,7 +28,8 @@ final class BusinessRuleException extends DomainException
     /**
      * @template TReturn
      *
-     * @param  non-empty-array<class-string<BusinessRule>, Closure(): TReturn>  $map
+     * @param non-empty-array<class-string<BusinessRule>, Closure(): TReturn> $map
+     *
      * @return TReturn|null
      */
     public function match(array $map, mixed $default = null): mixed

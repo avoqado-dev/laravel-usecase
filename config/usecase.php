@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use AvoqadoDev\UseCase\Middleware\LoggerMiddleware;
 use AvoqadoDev\UseCase\Middleware\ReadFromWriteDatabase;
 use AvoqadoDev\UseCase\Middleware\WithAtomicLock;

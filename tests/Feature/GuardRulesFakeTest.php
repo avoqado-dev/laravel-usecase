@@ -36,7 +36,7 @@ it('asserts rule was guarded specific number of times', function () {
 
     $fake->guard(
         new SimpleBusinessRule('test1', true),
-        new SimpleBusinessRule('test2', true)
+        new SimpleBusinessRule('test2', true),
     );
 
     $fake->assertGuardedTimes(SimpleBusinessRule::class, 2);

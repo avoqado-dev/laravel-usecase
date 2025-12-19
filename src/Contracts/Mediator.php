@@ -9,7 +9,8 @@ interface Mediator
     /**
      * @template TResponse
      *
-     * @param  Request<TResponse>  $request
+     * @param Request<TResponse> $request
+     *
      * @return TResponse
      */
     public function dispatch(Request $request, Middleware ...$middlewareStack): mixed;

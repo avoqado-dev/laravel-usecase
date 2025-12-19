@@ -43,9 +43,18 @@
     },
     "scripts": {
         "test": "pest",
-        "test-coverage": "pest --coverage",
+        "test:coverage": "pest --coverage",
+        "test:unit": "pest --testsuite=Unit",
         "format": "pint",
-        "analyse": "phpstan analyse"
+        "format:check": "pint --test",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "analyse:baseline": "phpstan analyse --memory-limit=1G --generate-baseline",
+        "check": [
+            "@format:check",
+            "@analyse",
+            "@test"
+        ],
+        "fix": "pint"
     },
     "config": {
         "sort-packages": true,

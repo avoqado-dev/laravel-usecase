@@ -1,0 +1,33 @@
+includes:
+    - ./vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 8
+    paths:
+        - src
+        - tests
+    excludePaths:
+        - vendor
+    reportUnmatchedIgnoredErrors: true
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # Orchestra Testbench provides these properties/methods dynamically
+        - '#Access to an undefined property PHPUnit\\Framework\\TestCase::\$app#'
+        - '#Access to an undefined property PHPUnit\\Framework\\TestCase::\$files#'
+        - '#Access to an undefined property PHPUnit\\Framework\\TestCase::\$useCasePath#'
+        - '#Call to an undefined method PHPUnit\\Framework\\TestCase::artisan\(\)#'
+        # Mediator facade methods are added dynamically when faked
+        - '#Call to an undefined static method AvoqadoDev\\UseCase\\Facades\\Mediator::assert#'
+        # Pest framework template type resolution
+        - '#Unable to resolve the template type TAndValue in call to method Pest\\Expectation#'
+        # Test-specific property access on interfaces
+        - '#Access to an undefined property AvoqadoDev\\UseCase\\BusinessRules\\Contracts\\BusinessRule::\$value#'
+        # Mockery method chaining
+        - '#Call to an undefined method Mockery\\ExpectationInterface\|Mockery\\HigherOrderMessage::once\(\)#'
+        # PHPUnit named arguments restriction
+        - '#invoked with named argument .*, but it''s not allowed because of @no-named-arguments#'
+        # Test-specific type issues that are acceptable
+        - '#Parameter \#1 \$requestsToFake of static method AvoqadoDev\\UseCase\\Facades\\Mediator::fake\(\) expects .*, array<string, string> given#'
+        - '#Parameter \#1 \$map of method AvoqadoDev\\UseCase\\BusinessRules\\Exceptions\\BusinessRuleException::match\(\) expects .*, array\{NonExistentRule: Closure#'
+
