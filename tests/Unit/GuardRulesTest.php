@@ -25,7 +25,7 @@ it('validates multiple rules', function () {
 
     $guards->guard(
         new SimpleBusinessRule('test1', true),
-        new SimpleBusinessRule('test2', true)
+        new SimpleBusinessRule('test2', true),
     );
 
     expect(true)->toBeTrue();
@@ -37,7 +37,7 @@ it('stops at first failing rule', function () {
     try {
         $guards->guard(
             new SimpleBusinessRule('test1', false),
-            new SimpleBusinessRule('test2', true)
+            new SimpleBusinessRule('test2', true),
         );
 
         expect(false)->toBeTrue('Should have thrown exception');

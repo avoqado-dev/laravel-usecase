@@ -1,0 +1,181 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Console\\MakeUseCaseCommand\:\:parseNameComponents\(\) never assigns null to &\$entity so it can be removed from the by\-ref type\.$#'
+			identifier: parameterByRef.unusedType
+			count: 1
+			path: src/Console/MakeUseCaseCommand.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Console\\MakeUseCaseCommand\:\:parseNameComponents\(\) never assigns null to &\$module so it can be removed from the by\-ref type\.$#'
+			identifier: parameterByRef.unusedType
+			count: 1
+			path: src/Console/MakeUseCaseCommand.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Contracts\\Middleware\:\:handle\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Contracts/Middleware.php
+
+		-
+			message: '#^Interface AvoqadoDev\\UseCase\\Contracts\\UsesDatabaseTransaction extends generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Contracts/UsesDatabaseTransaction.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Facades\\Mediator\:\:fake\(\) has parameter \$requestsToFake with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Facades/Mediator.php
+
+		-
+			message: '#^PHPDoc tag @method for method AvoqadoDev\\UseCase\\Facades\\Mediator\:\:dispatch\(\) parameter \#1 \$request contains generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Facades/Mediator.php
+
+		-
+			message: '#^PHPDoc tag @method for method AvoqadoDev\\UseCase\\Facades\\Mediator\:\:fake\(\) parameter \#1 \$requestsToFake contains generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Facades/Mediator.php
+
+		-
+			message: '#^Parameter \#1 \$request of method AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:fake\(\) expects array\<class\-string\<AvoqadoDev\\UseCase\\Contracts\\Request\>\>\|class\-string\<AvoqadoDev\\UseCase\\Contracts\\Request\>, array\<class\-string\<AvoqadoDev\\UseCase\\Contracts\\Request\>\>\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Facades/Mediator.php
+
+		-
+			message: '#^Parameter \#1 \$middlewareStack of method AvoqadoDev\\UseCase\\Mediator\\Mediator\:\:createExecutionChain\(\) expects array\<int, AvoqadoDev\\UseCase\\Contracts\\Middleware\>, array\<int\|string, AvoqadoDev\\UseCase\\Contracts\\Middleware\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Mediator/Mediator.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Middleware\\LoggerMiddleware\:\:handle\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Middleware/LoggerMiddleware.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Middleware\\LoggerMiddleware\:\:normalize\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Middleware/LoggerMiddleware.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Middleware\\LoggerMiddleware\:\:toPayload\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Middleware/LoggerMiddleware.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Middleware\\ReadFromWriteDatabase\:\:handle\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Middleware/ReadFromWriteDatabase.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Middleware\\WithAtomicLock\:\:handle\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Middleware/WithAtomicLock.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Middleware\\WithCache\:\:handle\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Middleware/WithCache.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Middleware\\WithDatabaseTransaction\:\:handle\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Middleware/WithDatabaseTransaction.php
+
+		-
+			message: '#^Parameter \#1 \$closure of method AvoqadoDev\\UseCase\\Testing\\GuardRulesFake\:\:firstClosureParameterType\(\) expects Closure, callable\(\)\: mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Testing/GuardRulesFake.php
+
+		-
+			message: '#^Parameter \#2 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, \(callable\)\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Testing/GuardRulesFake.php
+
+		-
+			message: '#^Cannot access an offset on object\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:assertNotDispatched\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:fake\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 2
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:getDispatchedRequests\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Method AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:shouldFakeRequest\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Parameter \#1 \$request of method AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:getDispatchedRequests\(\) expects string, \(callable\)\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\*NEVER\*, \*NEVER\*\>\|iterable\<\*NEVER\*, \*NEVER\*\>\|null, array\{\}\|object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Parameter \#2 \$callback of method AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:getDispatchedRequests\(\) expects \(callable\(\)\: mixed\)\|null, \(callable\(\)\: mixed\)\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Parameter \#2 \$callback of method AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:getDispatchedRequests\(\) expects \(callable\(\)\: mixed\)\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Part \$request \(\(callable\(AvoqadoDev\\UseCase\\Contracts\\Request\)\: bool\)\|string\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Property AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:\$middlewareStack \(array\<AvoqadoDev\\UseCase\\Contracts\\Middleware\>\) does not accept array\<array\<int\|string, AvoqadoDev\\UseCase\\Contracts\\Middleware\>\|AvoqadoDev\\UseCase\\Contracts\\Middleware\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Testing/MediatorFake.php
+
+		-
+			message: '#^Property AvoqadoDev\\UseCase\\Testing\\MediatorFake\:\:\$requestsToFake \(array\<class\-string, mixed\>\) does not accept array\<string, mixed\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Testing/MediatorFake.php

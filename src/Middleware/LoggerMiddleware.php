@@ -27,34 +27,38 @@ final class LoggerMiddleware implements Middleware
             'request' => $this->dotSeparatedSnakeCaseClassName($request::class),
         ]);
 
-        $logger->info('Request received: '.$classBaseName, [
+        $logger->info('Request received: ' . $classBaseName, [
             'payload' => $this->toPayload($request),
         ]);
 
         try {
             $response = $next($request);
         } catch (Throwable $e) {
-            $logger->error('Request failed: '.$classBaseName, [
+            $logger->error('Request failed: ' . $classBaseName, [
                 'exception' => [
                     'message' => $e->getMessage(),
                     'context' => method_exists($e, 'context') ? $e->context() : [],
                 ],
             ]);
+
             throw $e;
         }
 
-        $logger->info('Request succeeded: '.$classBaseName);
+        $logger->info('Request succeeded: ' . $classBaseName);
 
         return $response;
     }
 
-    private function getLogger()
+    private function getLogger(): mixed
     {
         $channel = config('usecase.logging.channel');
 
         return $channel ? Log::channel($channel) : Log::getFacadeRoot();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function toPayload(Request $request): array
     {
         return $request instanceof JsonSerializable
@@ -62,6 +66,9 @@ final class LoggerMiddleware implements Middleware
             : $this->normalize($request);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function normalize(Request $request): array
     {
         $vars = get_object_vars($request);
@@ -77,7 +84,7 @@ final class LoggerMiddleware implements Middleware
     private function dotSeparatedSnakeCaseClassName(string $className): string
     {
         $parts = explode('\\', $className);
-        $snakeCaseParts = array_map(fn ($part) => Str::snake($part), $parts);
+        $snakeCaseParts = array_map(fn (string $part): string => Str::snake($part), $parts);
 
         return implode('.', $snakeCaseParts);
     }

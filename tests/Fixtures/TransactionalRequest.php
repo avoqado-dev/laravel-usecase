@@ -13,7 +13,7 @@ use AvoqadoDev\UseCase\Contracts\UsesDatabaseTransaction;
 final readonly class TransactionalRequest implements Request, UsesDatabaseTransaction
 {
     public function __construct(
-        public string $value
+        public string $value,
     ) {}
 
     public function transactionAttempts(): int

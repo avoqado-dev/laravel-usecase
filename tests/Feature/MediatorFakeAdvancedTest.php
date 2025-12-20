@@ -29,7 +29,7 @@ it('tracks middleware stack for faked requests', function () {
 
     Mediator::assertDispatchedThroughMiddlewareStack(
         SimpleRequest::class,
-        $middleware
+        $middleware,
     );
 });
 
@@ -66,7 +66,7 @@ it('handles null response from fake', function () {
 it('dispatches through real mediator when not faked', function () {
     $this->app->bind(
         \AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequestHandler::class,
-        fn () => new \AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequestHandler
+        fn () => new \AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequestHandler,
     );
 
     Mediator::fake(TransactionalRequest::class);

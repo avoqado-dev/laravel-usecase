@@ -28,13 +28,26 @@ class MakeUseCaseCommand extends Command
     public function handle(): int
     {
         $name = $this->argument('name');
+        assert(is_string($name));
+
         $module = $this->option('module');
         $entity = $this->option('entity');
+
+        // Ensure options are strings or null
+        if ($module !== null && ! is_string($module)) {
+            $module = null;
+        }
+        if ($entity !== null && ! is_string($entity)) {
+            $entity = null;
+        }
 
         // Parse the name to extract module/entity if not provided
         if (! $module || ! $entity) {
             $this->parseNameComponents($name, $module, $entity);
         }
+
+        assert(is_string($module));
+        assert(is_string($entity));
 
         $useCaseName = Str::studly($name);
         $moduleName = Str::studly($module);
@@ -71,21 +84,30 @@ class MakeUseCaseCommand extends Command
     private function parseNameComponents(string $name, ?string &$module, ?string &$entity): void
     {
         // Handle formats like: Users.CreateUser, CreateUser, Users/CreateUser
-        $parts = preg_split('/[.\\/]/', $name);
+        $parts = preg_split('/[.\/]/', $name);
 
-        if (count($parts) === 3) {
+        // preg_split can return false on error, handle it
+        if ($parts === false) {
+            $parts = [$name];
+        }
+
+        $count = count($parts);
+
+        if ($count === 3) {
             // Format: Module.Entity.UseCase
             [$module, $entity, $_] = $parts;
-        } elseif (count($parts) === 2) {
+        } elseif ($count === 2) {
             // Format: Entity.UseCase or Module.UseCase
             [$module, $entity] = $parts;
         } else {
             // Single name - ask for module and entity
             if (! $module) {
                 $module = $this->ask('What is the module name? (e.g., Conversions, Contacts)');
+                assert(is_string($module));
             }
             if (! $entity) {
                 $entity = $this->ask('What is the entity name? (e.g., Leads, Users)');
+                assert(is_string($entity));
             }
         }
     }

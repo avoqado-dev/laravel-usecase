@@ -16,13 +16,13 @@ class UseCaseServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__.'/../config/usecase.php', 'usecase');
+        $this->mergeConfigFrom(__DIR__ . '/../config/usecase.php', 'usecase');
 
         $this->app->singleton(MediatorContract::class, function ($app) {
             $middlewareClasses = config('usecase.middleware', []);
             $middleware = array_map(
                 fn ($class) => $app->make($class),
-                $middlewareClasses
+                $middlewareClasses,
             );
 
             return new Mediator($app, ...$middleware);
@@ -37,7 +37,7 @@ class UseCaseServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->publishes([
-                __DIR__.'/../config/usecase.php' => config_path('usecase.php'),
+                __DIR__ . '/../config/usecase.php' => config_path('usecase.php'),
             ], 'usecase-config');
 
             $this->commands([
@@ -54,7 +54,7 @@ class UseCaseServiceProvider extends ServiceProvider
 
         $handler = $this->app->make('exceptions');
 
-        if (! method_exists($handler, 'renderable')) {
+        if (! is_object($handler) || ! method_exists($handler, 'renderable')) {
             return;
         }
 
@@ -64,13 +64,12 @@ class UseCaseServiceProvider extends ServiceProvider
                 'errors' => ['business_rule' => [$e->getMessage()]],
             ];
 
-            if (method_exists($e->brokenRule(), 'context')) {
-                $response['context'] = $e->brokenRule()->context();
-            }
+            // BusinessRule interface always has context() method
+            $response['context'] = $e->brokenRule()->context();
 
             return response()->json(
                 $response,
-                config('usecase.business_rule_status_code', 422)
+                config('usecase.business_rule_status_code', 422),
             );
         });
     }

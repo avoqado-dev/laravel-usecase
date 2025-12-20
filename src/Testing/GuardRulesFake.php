@@ -51,8 +51,8 @@ final class GuardRulesFake implements GuardsRules
             count($matching) > 0,
             sprintf(
                 'The expected [%s] business rule was not guarded.',
-                is_string($ruleClass) ? $ruleClass : 'callback'
-            )
+                is_string($ruleClass) ? $ruleClass : 'callback',
+            ),
         );
     }
 
@@ -63,7 +63,7 @@ final class GuardRulesFake implements GuardsRules
         Assert::assertCount(
             0,
             $matching,
-            sprintf('The unexpected [%s] business rule was guarded.', $ruleClass)
+            sprintf('The unexpected [%s] business rule was guarded.', $ruleClass),
         );
     }
 
@@ -78,11 +78,14 @@ final class GuardRulesFake implements GuardsRules
                 'Expected [%s] to be guarded %d times, but was guarded %d times.',
                 $ruleClass,
                 $times,
-                count($matching)
-            )
+                count($matching),
+            ),
         );
     }
 
+    /**
+     * @return array<int, BusinessRule>
+     */
     private function guardedRulesMatching(callable|string $ruleClass, ?callable $callback = null): array
     {
         if (is_callable($ruleClass)) {

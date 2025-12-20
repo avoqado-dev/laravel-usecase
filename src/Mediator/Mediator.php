@@ -16,11 +16,11 @@ final class Mediator implements MediatorContract
 
     public function __construct(
         private readonly ContainerInterface $container,
-        Middleware ...$middlewareStack
+        Middleware ...$middlewareStack,
     ) {
         $this->middlewareChain = $this->createExecutionChain(
             $middlewareStack,
-            fn (Request $request) => $this->container->get($request::class.'Handler')->handle($request)
+            fn (Request $request) => $this->container->get($request::class . 'Handler')->handle($request),
         );
     }
 
@@ -29,15 +29,18 @@ final class Mediator implements MediatorContract
         return ($this->createExecutionChain($middlewareStack, $this->middlewareChain))($request);
     }
 
+    /**
+     * @param array<int, Middleware> $middlewareStack
+     */
     private function createExecutionChain(array $middlewareStack, ?Closure $lastCallable = null): Closure
     {
         return array_reduce(
             $middlewareStack,
             static fn (Closure $chain, Middleware $middleware): Closure => static fn (Request $request) => $middleware->handle(
                 $request,
-                $chain
+                $chain,
             ),
-            $lastCallable ?? static fn () => null
+            $lastCallable ?? static fn () => null,
         );
     }
 }

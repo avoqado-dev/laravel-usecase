@@ -10,7 +10,7 @@ use AvoqadoDev\UseCase\Contracts\RequestHandler;
 final class TransactionalRequestHandler implements RequestHandler
 {
     /**
-     * @param  TransactionalRequest  $request
+     * @param TransactionalRequest $request
      */
     public function handle(Request $request): string
     {

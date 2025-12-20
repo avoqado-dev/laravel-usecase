@@ -10,7 +10,7 @@ final readonly class SimpleBusinessRule implements BusinessRule
 {
     public function __construct(
         public string $value,
-        public bool $shouldPass = true
+        public bool $shouldPass = true,
     ) {}
 
     public function passes(): bool
@@ -28,6 +28,9 @@ final readonly class SimpleBusinessRule implements BusinessRule
         return 'simple_business_rule_failed';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function context(): array
     {
         return [

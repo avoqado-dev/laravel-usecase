@@ -9,7 +9,8 @@ interface RequestHandler
     /**
      * @template TResponse
      *
-     * @param  Request<TResponse>  $request
+     * @param Request<TResponse> $request
+     *
      * @return TResponse
      */
     public function handle(Request $request);

@@ -12,5 +12,8 @@ interface BusinessRule
 
     public function code(): string;
 
+    /**
+     * @return array<string, mixed>
+     */
     public function context(): array;
 }

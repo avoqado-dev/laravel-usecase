@@ -12,6 +12,6 @@ use AvoqadoDev\UseCase\Contracts\Request;
 final readonly class SimpleRequest implements Request
 {
     public function __construct(
-        public string $value
+        public string $value,
     ) {}
 }
