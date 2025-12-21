@@ -1,18 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method AvoqadoDev\\UseCase\\Console\\MakeUseCaseCommand\:\:parseNameComponents\(\) never assigns null to &\$entity so it can be removed from the by\-ref type\.$#'
-			identifier: parameterByRef.unusedType
-			count: 1
-			path: src/Console/MakeUseCaseCommand.php
-
-		-
-			message: '#^Method AvoqadoDev\\UseCase\\Console\\MakeUseCaseCommand\:\:parseNameComponents\(\) never assigns null to &\$module so it can be removed from the by\-ref type\.$#'
-			identifier: parameterByRef.unusedType
-			count: 1
-			path: src/Console/MakeUseCaseCommand.php
-
-		-
 			message: '#^Method AvoqadoDev\\UseCase\\Contracts\\Middleware\:\:handle\(\) has parameter \$request with generic interface AvoqadoDev\\UseCase\\Contracts\\Request but does not specify its types\: TResponse$#'
 			identifier: missingType.generics
 			count: 1
