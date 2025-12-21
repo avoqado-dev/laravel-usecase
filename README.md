@@ -672,6 +672,7 @@ MIT License - see [LICENSE](LICENSE) file for details.
 Created and maintained by:
 - **[Suhail Pallimalil](https://github.com/suhailpallimalil)**
 - **[Puneet Karamsinghani](https://github.com/puneetk1103)**
+- **[Philippe Santana Costa](https://github.com/phcostabh)**
 
 ---
 
