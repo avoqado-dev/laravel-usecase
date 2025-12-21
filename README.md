@@ -670,7 +670,7 @@ MIT License - see [LICENSE](LICENSE) file for details.
 ## 👨‍💻 Credits
 
 Created and maintained by:
-- **[Suhail Pallimalil](https://github.com/suhailpallimalil)**
+- **[Suhail Pallimalil](https://github.com/pallimalilsuhail)**
 - **[Puneet Karamsinghani](https://github.com/puneetk1103)**
 - **[Philippe Santana Costa](https://github.com/phcostabh)**
 
