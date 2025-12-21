@@ -34,10 +34,10 @@ class MakeUseCaseCommand extends Command
         $entity = $this->option('entity');
 
         // Ensure options are strings or null
-        if ($module !== null && ! is_string($module)) {
+        if (! is_string($module)) {
             $module = null;
         }
-        if ($entity !== null && ! is_string($entity)) {
+        if (! is_string($entity)) {
             $entity = null;
         }
 
@@ -84,7 +84,7 @@ class MakeUseCaseCommand extends Command
     private function parseNameComponents(string $name, ?string &$module, ?string &$entity): void
     {
         // Handle formats like: Users.CreateUser, CreateUser, Users/CreateUser
-        $parts = preg_split('/[.\/]/', $name);
+        $parts = preg_split('/[.\\/]/', $name);
 
         // preg_split can return false on error, handle it
         if ($parts === false) {
@@ -103,11 +103,9 @@ class MakeUseCaseCommand extends Command
             // Single name - ask for module and entity
             if (! $module) {
                 $module = $this->ask('What is the module name? (e.g., Conversions, Contacts)');
-                assert(is_string($module));
             }
             if (! $entity) {
                 $entity = $this->ask('What is the entity name? (e.g., Leads, Users)');
-                assert(is_string($entity));
             }
         }
     }
