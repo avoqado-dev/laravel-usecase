@@ -13,10 +13,19 @@ parameters:
     treatPhpDocTypesAsCertain: false
     ignoreErrors:
         # Orchestra Testbench provides these properties/methods dynamically
-        - '#Access to an undefined property Pest\\PendingCalls\\TestCall::\$app#'
-        - '#Access to an undefined property Pest\\PendingCalls\\TestCall::\$files#'
-        - '#Access to an undefined property Pest\\PendingCalls\\TestCall::\$useCasePath#'
-        - '#Call to an undefined method Pest\\PendingCalls\\TestCall::artisan\(\)#'
+        # Pest 3 reports against PHPUnit\Framework\TestCase; Pest 4 against Pest\PendingCalls\TestCall
+        -
+            message: '#Access to an undefined property (PHPUnit\\Framework\\TestCase|Pest\\PendingCalls\\TestCall)::\$app#'
+            reportUnmatched: false
+        -
+            message: '#Access to an undefined property (PHPUnit\\Framework\\TestCase|Pest\\PendingCalls\\TestCall)::\$files#'
+            reportUnmatched: false
+        -
+            message: '#Access to an undefined property (PHPUnit\\Framework\\TestCase|Pest\\PendingCalls\\TestCall)::\$useCasePath#'
+            reportUnmatched: false
+        -
+            message: '#Call to an undefined method (PHPUnit\\Framework\\TestCase|Pest\\PendingCalls\\TestCall)::artisan\(\)#'
+            reportUnmatched: false
         # Mediator facade methods are added dynamically when faked
         - '#Call to an undefined static method AvoqadoDev\\UseCase\\Facades\\Mediator::assert#'
         # Pest framework template type resolution
