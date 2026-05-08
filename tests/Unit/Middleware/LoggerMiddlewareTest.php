@@ -17,7 +17,7 @@ it('logs request received', function () {
     Log::shouldReceive('withContext')->once()->andReturnSelf();
     Log::shouldReceive('info')
         ->once()
-        ->with('Request received: SimpleRequest', \Mockery::any());
+        ->with('Request received: SimpleRequest', Mockery::any());
     Log::shouldReceive('info')
         ->once()
         ->with('Request succeeded: SimpleRequest');
@@ -32,10 +32,10 @@ it('logs request failure', function () {
     Log::shouldReceive('withContext')->once()->andReturnSelf();
     Log::shouldReceive('info')
         ->once()
-        ->with('Request received: SimpleRequest', \Mockery::any());
+        ->with('Request received: SimpleRequest', Mockery::any());
     Log::shouldReceive('error')
         ->once()
-        ->with('Request failed: SimpleRequest', \Mockery::any());
+        ->with('Request failed: SimpleRequest', Mockery::any());
 
     try {
         $middleware->handle($request, fn () => throw new Exception('Test error'));

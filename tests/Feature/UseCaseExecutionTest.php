@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Contracts\RequestHandler;
 use AvoqadoDev\UseCase\Facades\Mediator;
 use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequest;
 use AvoqadoDev\UseCase\Tests\Fixtures\SimpleRequestHandler;
@@ -17,9 +19,9 @@ it('executes use case end-to-end', function () {
 });
 
 it('resolves handlers from container', function () {
-    $mockHandler = new class implements \AvoqadoDev\UseCase\Contracts\RequestHandler
+    $mockHandler = new class implements RequestHandler
     {
-        public function handle(\AvoqadoDev\UseCase\Contracts\Request $request): string
+        public function handle(Request $request): string
         {
             return 'custom-handler';
         }

@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static mixed dispatch(Request $request, Middleware ...$middlewareStack)
  * @method static MediatorFake fake(string|array<class-string<Request>> $requestsToFake, mixed $response = null)
  *
- * @see \AvoqadoDev\UseCase\Contracts\Mediator
+ * @see MediatorContract
  */
 class Mediator extends Facade
 {
