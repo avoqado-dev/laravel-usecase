@@ -2,8 +2,6 @@
 
 All notable changes to `laravel-usecase` will be documented in this file.
 
-## [Unreleased]
-
 ## [2.0.1] - 2026-12-11
 
 ### Fixed
