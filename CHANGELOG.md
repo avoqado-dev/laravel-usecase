@@ -4,15 +4,7 @@ All notable changes to `laravel-usecase` will be documented in this file.
 
 ## [Unreleased]
 
-### Added
-- Initial release
-- Core mediator pattern implementation
-- Business rule validation system
-- Built-in middleware (transactions, caching, locks, logging)
-- Testing utilities (MediatorFake, GuardRulesFake)
-- Comprehensive documentation
-
-## [2.0.1]
+## [2.0.1] - 2026-12-11
 
 ### Fixed
 - Business rule exceptions are now rendered by the package.
@@ -39,3 +31,13 @@ All notable changes to `laravel-usecase` will be documented in this file.
 ### Added
 - `HasStatusCode` contract for per-rule status codes (JSON responses and page-load errors), for example 403 for permission rules. Other rules keep using `business_rule_status_code`.
 - Config keys `render`, `expose_context` and `logging.masked_keys`.
+
+## [1.0.0] - 2025-12-14
+
+### Added
+- Initial release
+- Core mediator pattern implementation
+- Business rule validation system
+- Built-in middleware (transactions, caching, locks, logging)
+- Testing utilities (MediatorFake, GuardRulesFake)
+- Comprehensive documentation
