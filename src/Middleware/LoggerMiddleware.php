@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace AvoqadoDev\UseCase\Middleware;
 
+use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleException;
 use AvoqadoDev\UseCase\Contracts\Middleware;
 use AvoqadoDev\UseCase\Contracts\Request;
+use AvoqadoDev\UseCase\Support\PayloadRedactor;
 use Closure;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -35,10 +37,7 @@ final class LoggerMiddleware implements Middleware
             $response = $next($request);
         } catch (Throwable $e) {
             $logger->error('Request failed: ' . $classBaseName, [
-                'exception' => [
-                    'message' => $e->getMessage(),
-                    'context' => method_exists($e, 'context') ? $e->context() : [],
-                ],
+                'exception' => $this->exceptionContext($e),
             ]);
 
             throw $e;
@@ -57,13 +56,34 @@ final class LoggerMiddleware implements Middleware
     }
 
     /**
-     * @return array<string, mixed>
+     * Only the exception class is logged: raw messages (e.g. a QueryException's SQL
+     * with bindings) may contain personal data or secrets. Business rule messages
+     * are written for end users, so their code and message are safe to log.
+     *
+     * @return array<string, string>
+     */
+    private function exceptionContext(Throwable $e): array
+    {
+        $context = ['class' => $e::class];
+
+        if ($e instanceof BusinessRuleException) {
+            $context['code'] = $e->brokenRule()->code();
+            $context['message'] = $e->getMessage();
+        }
+
+        return $context;
+    }
+
+    /**
+     * @return array<array-key, mixed>
      */
     private function toPayload(Request $request): array
     {
-        return $request instanceof JsonSerializable
+        $payload = $request instanceof JsonSerializable
             ? $request->jsonSerialize()
             : $this->normalize($request);
+
+        return PayloadRedactor::redact(is_array($payload) ? $payload : ['value' => $payload]);
     }
 
     /**

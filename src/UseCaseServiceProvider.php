@@ -6,10 +6,13 @@ namespace AvoqadoDev\UseCase;
 
 use AvoqadoDev\UseCase\BusinessRules\Contracts\GuardsRules;
 use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleException;
+use AvoqadoDev\UseCase\BusinessRules\Exceptions\BusinessRuleExceptionRenderer;
 use AvoqadoDev\UseCase\BusinessRules\GuardRules;
 use AvoqadoDev\UseCase\Console\MakeUseCaseCommand;
 use AvoqadoDev\UseCase\Contracts\Mediator as MediatorContract;
 use AvoqadoDev\UseCase\Mediator\Mediator;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Http\Request;
 use Illuminate\Support\ServiceProvider;
 
 class UseCaseServiceProvider extends ServiceProvider
@@ -48,28 +51,17 @@ class UseCaseServiceProvider extends ServiceProvider
 
     protected function registerExceptionHandler(): void
     {
-        if (! $this->app->bound('exceptions')) {
-            return;
-        }
+        // Laravel binds its handler under the ExceptionHandler contract. Hooking in
+        // after it resolves also covers handlers that were resolved before us.
+        $this->callAfterResolving(ExceptionHandler::class, function (mixed $handler): void {
+            if (! is_object($handler) || ! method_exists($handler, 'renderable')) {
+                return;
+            }
 
-        $handler = $this->app->make('exceptions');
-
-        if (! is_object($handler) || ! method_exists($handler, 'renderable')) {
-            return;
-        }
-
-        $handler->renderable(function (BusinessRuleException $e) {
-            $response = [
-                'message' => $e->getMessage(),
-                'errors' => ['business_rule' => [$e->getMessage()]],
-            ];
-
-            // BusinessRule interface always has context() method
-            $response['context'] = $e->brokenRule()->context();
-
-            return response()->json(
-                $response,
-                config('usecase.business_rule_status_code', 422),
+            $handler->renderable(
+                fn (BusinessRuleException $e, Request $request) => $this->app
+                    ->make(BusinessRuleExceptionRenderer::class)
+                    ->render($e, $request),
             );
         });
     }
