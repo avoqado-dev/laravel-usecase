@@ -1,0 +1,30 @@
+name: Release Please
+
+# On every push to main, release-please updates (or opens) a release PR that
+# bumps the version and CHANGELOG.md from the conventional-commit titles merged
+# since the last release. Merging that PR creates the vX.Y.Z tag and the GitHub
+# Release; Packagist picks up the tag automatically.
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run release-please
+        uses: googleapis/release-please-action@v5
+        with:
+          # Optional RELEASE_PLEASE_TOKEN (fine-grained PAT or app token): PRs opened
+          # with the default GITHUB_TOKEN do not trigger other workflows, so CI
+          # would not run on the release PR without it.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
