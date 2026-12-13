@@ -34,13 +34,19 @@ jobs:
 
       - name: Install dependencies
         run: |
-          composer require "illuminate/support:^${{ matrix.laravel }}.0" "illuminate/container:^${{ matrix.laravel }}.0" "illuminate/database:^${{ matrix.laravel }}.0" "illuminate/cache:^${{ matrix.laravel }}.0" --no-update --no-interaction
-          composer update --prefer-dist --no-interaction --no-progress
+            # Pint >= 1.32.2 requires PHP 8.3 and older versions are blocked by a
+            # security advisory, so PHP 8.2 jobs skip Pint (style is checked on 8.3+).
+            if [ "${{ matrix.php }}" = "8.2" ]; then
+              composer remove laravel/pint --dev --no-update --no-interaction
+            fi
+            composer require "illuminate/support:^${{ matrix.laravel }}.0" "illuminate/container:^${{ matrix.laravel }}.0" "illuminate/database:^${{ matrix.laravel }}.0" "illuminate/cache:^${{ matrix.laravel }}.0" --no-update --no-interaction
+            composer update --prefer-dist --no-interaction --no-progress
 
       - name: Execute tests
         run: ./vendor/bin/pest
 
       - name: Check code style
+        if: matrix.php != '8.2'
         run: ./vendor/bin/pint --test
 
   coverage:
