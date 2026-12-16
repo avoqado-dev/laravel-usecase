@@ -92,24 +92,34 @@ This will run:
 2. **Write Tests**: Add tests for your changes
 3. **Check Quality**: Run `composer check` to ensure all checks pass
 4. **Fix Issues**: Run `composer fix` to auto-fix formatting issues
-5. **Commit**: Use clear, descriptive commit messages
+5. **Commit**: Use [Conventional Commits](https://www.conventionalcommits.org/) messages (see below)
 6. **Push**: Push your changes to your fork
 7. **Pull Request**: Create a pull request with a clear description
 
-## Commit Message Guidelines
+## Commit Message and PR Title Guidelines
 
-- Use the present tense ("Add feature" not "Added feature")
-- Use the imperative mood ("Move cursor to..." not "Moves cursor to...")
-- Limit the first line to 72 characters or less
-- Reference issues and pull requests liberally after the first line
+Releases and `CHANGELOG.md` are generated from commit titles by [release-please](https://github.com/googleapis/release-please). PRs are squash-merged, so **the PR title becomes the commit title on `main`**. It must follow [Conventional Commits](https://www.conventionalcommits.org/), and a CI check enforces this.
+
+| Title | Version bump | Changelog section |
+|---|---|---|
+| `fix: ...` | patch (2.0.1 → 2.0.2) | Bug Fixes |
+| `feat: ...` | minor (2.0.1 → 2.1.0) | Features |
+| `feat!: ...`, or a `BREAKING CHANGE:` footer | major (2.0.1 → 3.0.0) | ⚠ BREAKING CHANGES |
+| `perf: ...` | patch | Performance Improvements |
+| `chore: ...`, `chore(deps): ...` | patch | Miscellaneous Chores |
+| `docs:`, `test:`, `refactor:`, `ci:`, `build:`, `style:` | none | hidden |
+
+- Use the imperative mood ("add feature", not "added feature").
+- Limit the first line to 72 characters or less.
+- An optional scope goes in parentheses: `fix(logger): ...`.
+- Reference issues and pull requests after the first line.
 
 Examples:
 ```
-Add support for custom validation rules
+feat: add support for custom validation rules
 
 - Implement CustomRule interface
 - Add tests for custom rules
-- Update documentation
 
 Fixes #123
 ```
@@ -118,10 +128,20 @@ Fixes #123
 
 1. Ensure all quality checks pass (`composer check`)
 2. Update the README.md or documentation if needed
-3. Update the CHANGELOG.md with your changes
+3. Do not edit CHANGELOG.md: release-please writes it from PR titles
 4. Ensure your code follows the coding standards
 5. Write clear, descriptive PR descriptions
 6. Link related issues in the PR description
+
+## Releasing
+
+Releases are automated with [release-please](https://github.com/googleapis/release-please):
+
+1. Each merge to `main` updates an open **release PR** titled `chore: release X.Y.Z`. It bumps `.release-please-manifest.json` and adds the new section to `CHANGELOG.md`.
+2. To publish, review the release PR, approve it and merge it. You can edit its CHANGELOG entry, for example to add upgrade notes. Do that right before merging, because each new merge to `main` regenerates the release PR and overwrites the edits.
+3. The workflow then creates the `vX.Y.Z` tag and the GitHub Release. Packagist picks up the tag automatically.
+
+To force a specific version, add a `Release-As: X.Y.Z` footer to a commit merged to `main`.
 
 ## Type Safety
 

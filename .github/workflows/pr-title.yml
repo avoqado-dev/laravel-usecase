@@ -1,0 +1,36 @@
+name: PR Title
+
+# release-please builds versions and CHANGELOG.md from the commit titles that
+# land on main. PRs are squash-merged, so the PR title must follow
+# Conventional Commits (feat:, fix:, chore(deps):, feat!: for breaking, ...).
+
+on:
+  pull_request_target:
+    types: [ opened, edited, synchronize, reopened ]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check PR title follows Conventional Commits
+        uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            revert
+            chore
+            docs
+            style
+            refactor
+            test
+            build
+            ci
+          requireScope: false
