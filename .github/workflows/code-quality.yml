@@ -32,14 +32,21 @@ jobs:
         uses: actions/cache@v3
         with:
           path: vendor
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          key: ${{ runner.os }}-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
           restore-keys: |
-            ${{ runner.os }}-composer-
+            ${{ runner.os }}-php-${{ matrix.php }}-composer-
 
       - name: Install dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress
+        run: |
+          # Pint >= 1.32.2 requires PHP 8.3 and older versions are blocked by a
+          # security advisory, so PHP 8.2 jobs skip Pint (style is checked on 8.3+).
+          if [ "${{ matrix.php }}" = "8.2" ]; then
+            composer remove laravel/pint --dev --no-update --no-interaction
+          fi
+          composer update --prefer-dist --no-interaction --no-progress
 
       - name: Check code formatting (Pint)
+        if: matrix.php != '8.2'
         run: composer format:check
 
       - name: Run static analysis (PHPStan)

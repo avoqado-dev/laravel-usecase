@@ -30,7 +30,7 @@ final class Mediator implements MediatorContract
     }
 
     /**
-     * @param array<int, Middleware> $middlewareStack
+     * @param array<array-key, Middleware> $middlewareStack
      */
     private function createExecutionChain(array $middlewareStack, ?Closure $lastCallable = null): Closure
     {

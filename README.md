@@ -415,8 +415,20 @@ final readonly class GetRecentOrder implements Request, ReadsFromWriteDatabase
 'logging' => [
     'enabled' => env('USECASE_LOGGING_ENABLED', true),
     'channel' => env('USECASE_LOG_CHANNEL', null),
+    'masked_keys' => ['password', 'password_confirmation', 'current_password', 'token', 'secret'],
 ],
 ```
+
+**Redaction:**
+- Values of `masked_keys` are logged as `********`.
+- Keys are matched case-insensitively, so `currentPassword` also matches `current_password`. Nested arrays are masked too.
+- This applies to requests that implement `JsonSerializable` as well.
+- To control exactly what is logged, implement `JsonSerializable` on the request. Masking is still applied on top of that.
+- Objects nested inside a request (DTOs, models) are not walked. Their properties are logged as-is, so keep secrets out of nested objects or implement `JsonSerializable`.
+
+**Failures:**
+- Failure logs contain only the exception class. A raw message, such as a `QueryException`'s SQL with its values, is never logged.
+- For a broken business rule, the rule's `code` and `message` are logged too.
 
 **Log Output:**
 ```
@@ -515,6 +527,49 @@ $this->guardsRules->guard(
 );
 ```
 
+### HTTP Responses for Broken Rules
+
+An uncaught `BusinessRuleException` is rendered the way Laravel renders validation errors.
+
+**Requests that expect JSON** (`$request->expectsJson()`) get the rule's status (default `422`):
+
+```json
+{
+    "message": "The email address is already taken.",
+    "code": "email_must_be_unique",
+    "errors": { "business_rule": ["The email address is already taken."] }
+}
+```
+
+The rule's `context()` is only included when `'expose_context' => true`, since it may contain internal data.
+
+**Form submissions** (POST, PUT, PATCH, DELETE) are redirected back, like validation errors:
+- The message goes under the `business_rule` error key. Blade shows it with `@error('business_rule')`, and Inertia shows it as `form.errors.business_rule`.
+- Old input is flashed without the `logging.masked_keys` fields.
+
+**Page loads** (GET, HEAD) render your app's HTTP error page for the rule's status, as `abort($status, $message)` would. That can be a `resources/views/errors/403.blade.php` view, your Inertia error page, or Laravel's default page.
+
+Set `'render' => 'json'` to always return JSON, for example in an API-only app.
+
+### Per-Rule Status Codes
+
+Implement `HasStatusCode` to give a rule its own status. It is used for JSON responses and page-load error pages. Rules without it use `business_rule_status_code`.
+
+```php
+use AvoqadoDev\UseCase\BusinessRules\Contracts\BusinessRule;
+use AvoqadoDev\UseCase\BusinessRules\Contracts\HasStatusCode;
+
+final readonly class UserMustBeCompanyMember implements BusinessRule, HasStatusCode
+{
+    // passes(), message(), code(), context() ...
+
+    public function statusCode(): int
+    {
+        return 403;
+    }
+}
+```
+
 ### Pattern Matching on Exceptions
 
 ```php
@@ -611,13 +666,16 @@ Customize the package behavior in `config/usecase.php`:
 'logging' => [
     'enabled' => env('USECASE_LOGGING_ENABLED', true),
     'channel' => env('USECASE_LOG_CHANNEL', null),
+    'masked_keys' => ['password', 'password_confirmation', 'current_password', 'token', 'secret'],
 ],
 ```
 
-### Business Rule HTTP Status
+### Business Rule Responses
 
 ```php
-'business_rule_status_code' => 422,
+'render' => 'auto',                 // 'auto' (JSON or redirect back) | 'json' (always JSON)
+'expose_context' => false,          // include rule context() in JSON responses
+'business_rule_status_code' => 422, // status for rules without HasStatusCode
 ```
 
 ---

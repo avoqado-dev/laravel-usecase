@@ -32,8 +32,10 @@ parameters:
         - '#Unable to resolve the template type TAndValue in call to method Pest\\Expectation#'
         # Test-specific property access on interfaces
         - '#Access to an undefined property AvoqadoDev\\UseCase\\BusinessRules\\Contracts\\BusinessRule::\$value#'
-        # Mockery method chaining
-        - '#Call to an undefined method Mockery\\ExpectationInterface\|Mockery\\HigherOrderMessage::once\(\)#'
+        # Mockery method chaining (only reported by some Mockery/PHPStan versions)
+        -
+            message: '#Call to an undefined method Mockery\\ExpectationInterface\|Mockery\\HigherOrderMessage::once\(\)#'
+            reportUnmatched: false
         # PHPUnit named arguments restriction
         - '#invoked with named argument .*, but it''s not allowed because of @no-named-arguments#'
         # Test-specific type issues that are acceptable
