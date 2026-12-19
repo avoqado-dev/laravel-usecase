@@ -2,7 +2,7 @@
 
 All notable changes to `laravel-usecase` will be documented in this file.
 
-## [2.0.1] - 2026-12-11
+## [2.0.1] - 2026-12-19
 
 ### Fixed
 - Business rule exceptions are now rendered by the package.
@@ -29,6 +29,20 @@ All notable changes to `laravel-usecase` will be documented in this file.
 ### Added
 - `HasStatusCode` contract for per-rule status codes (JSON responses and page-load errors), for example 403 for permission rules. Other rules keep using `business_rule_status_code`.
 - Config keys `render`, `expose_context` and `logging.masked_keys`.
+
+## [2.0.0] - 2026-05-08
+
+### Removed
+- **Breaking:** Laravel 11 support. Minimum supported Laravel version is now 12. Stay on `v1.x` if you are still on Laravel 11.
+
+### Added
+- Laravel 13 support. `illuminate/*` constraints are now `^12.0|^13.0`.
+  - PHP minimum stays `^8.2`; Composer resolves Laravel 13 only on PHP 8.3+.
+
+### Changed
+- `orchestra/testbench` bumped to `^10.0|^11.0`.
+- `pestphp/pest` and `pestphp/pest-plugin-laravel` bumped to `^3.0|^4.0`.
+- CI matrix expanded to PHP 8.2/8.3/8.4 × Laravel 12/13.
 
 ## [1.0.0] - 2025-12-14
 
